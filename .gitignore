@@ -1,0 +1,16 @@
+# Local credentials and WordPress overrides
+.wp-env.override.json
+
+# Isolated implementation worktrees
+.worktrees/
+
+# Dependencies and build output
+vendor/
+node_modules/
+build/
+
+# Test output
+.phpunit.result.cache
+coverage/
+playwright-report/
+test-results/

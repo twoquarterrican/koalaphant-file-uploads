@@ -1,6 +1,17 @@
 # Local credentials and WordPress overrides
 .wp-env.override.json
 .local/
+.env
+.env.*
+!.env.example
+wp-config.php
+wp-config-local.php
+auth.json
+credentials.json
+*.pem
+*.key
+*.p12
+*.pfx
 .tmp/
 
 # Isolated implementation worktrees

@@ -15,7 +15,18 @@ Copy-Item -LiteralPath (Join-Path $root 'assets') -Destination $stage -Recurse
 Copy-Item -LiteralPath (Join-Path $root 'composer.json') -Destination $stage
 Copy-Item -LiteralPath (Join-Path $root 'composer.lock') -Destination $stage
 
-docker run --rm -v "${stage}:/app" -w /app wp-env-gallery-distribution-v1-cea041d5-cli:latest composer install --no-dev --classmap-authoritative --no-interaction
+$composer = Get-Command composer -ErrorAction SilentlyContinue
+if ($composer) {
+    Push-Location $stage
+    try { & $composer.Source install --no-dev --classmap-authoritative --no-interaction }
+    finally { Pop-Location }
+}
+else {
+    $projectName = Split-Path -Leaf $root
+    $cliImage = docker images --format '{{.Repository}}:{{.Tag}}' | Where-Object { $_ -like "wp-env-$projectName-*-cli:*" } | Select-Object -First 1
+    if (-not $cliImage) { throw 'Composer was not found and no wp-env CLI image exists. Start the local environment first.' }
+    docker run --rm -v "${stage}:/app" -w /app $cliImage composer install --no-dev --classmap-authoritative --no-interaction
+}
 if ($LASTEXITCODE -ne 0) { throw 'Production Composer install failed.' }
 
 Compress-Archive -LiteralPath $stage -DestinationPath $zip -CompressionLevel Optimal

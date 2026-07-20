@@ -54,3 +54,14 @@ define('GALLERY_UPLOADS_AWS_SECRET_ACCESS_KEY', '...');
 ```
 
 Add the production site's exact HTTPS origin to S3 CORS before the first production upload. Deployment to the live WordPress host is not automatic because this repository has no host credentials or deployment target.
+
+## Publish a new GitHub repository
+
+Create an empty GitHub repository without adding a README, `.gitignore`, or license, then run from this checkout:
+
+```powershell
+git remote add origin https://github.com/YOUR-ACCOUNT/YOUR-REPOSITORY.git
+git push -u origin HEAD:main
+```
+
+`HEAD:main` intentionally publishes the tested feature branch as the new repository's `main` branch. Do not push the older local `master` branch.

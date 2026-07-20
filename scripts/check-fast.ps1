@@ -3,11 +3,21 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Push-Location $root
 try {
-    docker run --rm -v "${PWD}:/app" -w /app wp-env-gallery-distribution-v1-cea041d5-cli:latest vendor/bin/phpunit
+    $php = Get-Command php -ErrorAction SilentlyContinue
+    if ($php) {
+        & $php.Source vendor\bin\phpunit
+    }
+    else {
+        $projectName = Split-Path -Leaf $root
+        $cliImage = docker images --format '{{.Repository}}:{{.Tag}}' | Where-Object { $_ -like "wp-env-$projectName-*-cli:*" } | Select-Object -First 1
+        if (-not $cliImage) { throw 'PHP was not found and no wp-env CLI image exists. Start the local environment first.' }
+        docker run --rm -v "${root}:/app" -w /app $cliImage vendor/bin/phpunit
+    }
     if ($LASTEXITCODE -ne 0) { throw 'PHP tests failed.' }
 
-    $node = 'C:\Users\jthomas\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe'
-    if (-not (Test-Path -LiteralPath $node)) { $node = (Get-Command node -ErrorAction Stop).Source }
+    $nodeCommand = Get-Command node -ErrorAction SilentlyContinue
+    $node = if ($nodeCommand) { $nodeCommand.Source } else { Join-Path $env:USERPROFILE '.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe' }
+    if (-not (Test-Path -LiteralPath $node)) { throw 'Node.js was not found.' }
     & $node node_modules\vitest\vitest.mjs --run
     if ($LASTEXITCODE -ne 0) { throw 'JavaScript tests failed.' }
 

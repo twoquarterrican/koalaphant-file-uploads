@@ -78,7 +78,7 @@ The browser requires this S3 CORS rule; add the deployed WordPress origin later 
   {
     "AllowedHeaders": ["content-type"],
     "AllowedMethods": ["PUT"],
-    "AllowedOrigins": ["http://localhost:8888"],
+    "AllowedOrigins": ["http://localhost:8890"],
     "ExposeHeaders": ["ETag"],
     "MaxAgeSeconds": 3600
   }

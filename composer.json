@@ -1,0 +1,29 @@
+{
+  "name": "mtp/gallery-uploads",
+  "description": "Private large-ZIP distribution for WordPress.",
+  "type": "wordpress-plugin",
+  "license": "proprietary",
+  "require": {
+    "php": ">=8.1",
+    "aws/aws-sdk-php": "^3.300"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^9.6"
+  },
+  "autoload": {
+    "psr-4": {
+      "GalleryUploads\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "GalleryUploads\\Tests\\": "tests/php/"
+    }
+  },
+  "scripts": {
+    "test": "phpunit"
+  },
+  "config": {
+    "sort-packages": true
+  }
+}

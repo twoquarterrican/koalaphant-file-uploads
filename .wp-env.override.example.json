@@ -1,9 +1,5 @@
 {
-  "config": {
-    "GALLERY_UPLOADS_S3_BUCKET": "YOUR_BUCKET_NAME",
-    "GALLERY_UPLOADS_AWS_REGION": "YOUR_AWS_REGION",
-    "GALLERY_UPLOADS_AWS_ACCESS_KEY_ID": "REPLACE_WITH_ACCESS_KEY_ID",
-    "GALLERY_UPLOADS_AWS_SECRET_ACCESS_KEY": "REPLACE_WITH_SECRET_ACCESS_KEY",
-    "GALLERY_UPLOADS_S3_PREFIX": "live/galleries/"
+  "mappings": {
+    "wp-content/mu-plugins/gallery-uploads-local-secrets.php": ".local/gallery-uploads-local-secrets.php"
   }
 }

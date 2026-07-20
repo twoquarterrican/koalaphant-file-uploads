@@ -24,7 +24,7 @@ The bucket permits multipart part uploads from local WordPress:
       "PUT"
     ],
     "AllowedOrigins": [
-      "http://localhost:8888"
+      "http://localhost:8890"
     ],
     "ExposeHeaders": [
       "ETag"
@@ -74,9 +74,9 @@ This rule removes abandoned multipart parts. It does not expire completed ZIP ob
 
 ## Local credentials
 
-Local wp-env values live in `.wp-env.override.json`. This file is ignored by Git and must never be pasted into chat, committed, logged, or copied into browser JavaScript.
+Local credentials live in `.local/gallery-uploads-local-secrets.php`. The ignored `.wp-env.override.json` maps that PHP file into local WordPress as a must-use plugin, so wp-env never serializes or prints credential values.
 
-The tracked `.wp-env.override.example.json` documents the required keys without containing credentials.
+Both `.local/` and `.wp-env.override.json` are ignored by Git. The tracked files under `config/` and `.wp-env.override.example.json` document the required shape without containing credentials.
 
 ## Verification record
 

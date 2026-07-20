@@ -1,0 +1,4 @@
+allowBuilds:
+  fs-ext-extra-prebuilt: true
+onlyBuiltDependencies:
+  - fs-ext-extra-prebuilt

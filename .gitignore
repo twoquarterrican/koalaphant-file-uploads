@@ -1,5 +1,7 @@
 # Local credentials and WordPress overrides
 .wp-env.override.json
+.local/
+.tmp/
 
 # Isolated implementation worktrees
 .worktrees/

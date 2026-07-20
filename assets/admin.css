@@ -1,0 +1,8 @@
+.gallery-uploads { max-width: 760px; }
+.gallery-uploads form { display: grid; gap: .65rem; padding: 1.25rem; background: #fff; border: 1px solid #c3c4c7; }
+.gallery-uploads label { font-weight: 600; }
+.gallery-uploads input[type="text"] { width: min(100%, 32rem); }
+.gallery-actions { display: flex; gap: .5rem; margin-top: .5rem; }
+.gallery-uploads progress { width: 100%; height: 1.2rem; margin-top: 1rem; }
+.gallery-uploads section, .gallery-uploads .notice { margin-top: 1rem; padding: 1rem; }
+.gallery-uploads [data-password] { font-family: monospace; font-size: 1rem; margin-left: .5rem; }

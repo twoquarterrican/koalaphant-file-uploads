@@ -26,7 +26,7 @@ pnpm install
 pnpm dev
 ```
 
-Enter the replacement access key in the ignored `.local/gallery-uploads-local-secrets.php`. Do not put secrets in `.wp-env.json`, source code, chat, screenshots, or Git.
+Enter the bucket, region, prefix, and replacement access key in the ignored `.local/gallery-uploads-local-secrets.php`. Do not put deployment configuration or secrets in `.wp-env.json`, source code, chat, screenshots, or Git.
 
 Open `http://localhost:8890/wp-admin/upload.php?page=gallery-uploads` and sign in with wp-env's `admin` / `password`.
 

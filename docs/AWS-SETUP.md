@@ -74,7 +74,7 @@ This rule removes abandoned multipart parts. It does not expire completed ZIP ob
 
 ## Local credentials
 
-Local credentials live in `.local/gallery-uploads-local-secrets.php`. The ignored `.wp-env.override.json` maps that PHP file into local WordPress as a must-use plugin, so wp-env never serializes or prints credential values.
+Local bucket, region, prefix, and credentials live in `.local/gallery-uploads-local-secrets.php`. The ignored `.wp-env.override.json` maps that PHP file into local WordPress as a must-use plugin, so wp-env never serializes or prints those values.
 
 Both `.local/` and `.wp-env.override.json` are ignored by Git. The tracked files under `config/` and `.wp-env.override.example.json` document the required shape without containing credentials.
 

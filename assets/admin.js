@@ -5,6 +5,7 @@ if (app) {
   const form = app.querySelector('#gallery-upload-form');
   const nameInput = app.querySelector('#gallery-name');
   const fileInput = app.querySelector('#gallery-zip');
+  const uploadKoala = app.querySelector('.gallery-upload-koala');
   const slugOutput = app.querySelector('#gallery-slug');
   const progressSection = app.querySelector('#gallery-progress');
   const progress = progressSection.querySelector('progress');
@@ -58,6 +59,7 @@ if (app) {
     const file = fileInput.files[0];
     errorBox.hidden = true;
     success.hidden = true;
+    uploadKoala.hidden = false;
     progressSection.hidden = false;
     cancel.hidden = false;
     controller = new AbortController();

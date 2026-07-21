@@ -5,9 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "wp-env start",
+    "dev:setup": "pwsh -File scripts/dev-start.ps1",
     "dev:stop": "wp-env stop",
+    "check:fast": "pwsh -File scripts/check-fast.ps1",
+    "package:plugin": "pwsh -File scripts/package-plugin.ps1",
     "test": "vitest",
     "smoke:ui": "playwright test tests/e2e/admin-upload-ui.spec.js",
+    "smoke:ui:headed": "playwright test tests/e2e/admin-upload-ui.spec.js --headed",
     "smoke:local-s3": "playwright test tests/e2e/local-s3.spec.js"
   },
   "devDependencies": {

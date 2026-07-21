@@ -30,7 +30,7 @@ final class AdminPage
         <div class="wrap gallery-uploads" id="gallery-uploads-app"
              data-rest-url="<?php echo esc_attr(rest_url('gallery-uploads/v1/uploads')); ?>"
              data-nonce="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>">
-            <h1>Gallery uploads</h1>
+            <h1>Koalaphant files</h1>
             <p>Upload the original ZIP directly to private S3, then share the generated page and password.</p>
             <form id="gallery-upload-form">
                 <label for="gallery-name">Gallery name</label>
@@ -38,6 +38,7 @@ final class AdminPage
                 <p class="description">Page slug: <code id="gallery-slug">—</code></p>
                 <label for="gallery-zip">Gallery ZIP</label>
                 <input id="gallery-zip" name="zip" type="file" accept=".zip,application/zip" required>
+                <img class="gallery-upload-koala" src="<?php echo esc_url(plugins_url('assets/koala-upload-ready.png', $this->plugin_file)); ?>" alt="Koala ready for upload" hidden>
                 <div class="gallery-actions">
                     <button class="button button-primary" type="submit">Upload and create page</button>
                     <button class="button" id="gallery-cancel" type="button" hidden>Cancel</button>

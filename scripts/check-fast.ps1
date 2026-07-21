@@ -4,7 +4,12 @@ $root = Split-Path -Parent $PSScriptRoot
 Push-Location $root
 try {
     $php = Get-Command php -ErrorAction SilentlyContinue
+    $useLocalPhp = $false
     if ($php) {
+        & $php.Source -r "exit(extension_loaded('dom') && extension_loaded('mbstring') && extension_loaded('xmlwriter') ? 0 : 1);" 2>$null
+        $useLocalPhp = $LASTEXITCODE -eq 0
+    }
+    if ($useLocalPhp) {
         & $php.Source vendor\bin\phpunit
     }
     else {

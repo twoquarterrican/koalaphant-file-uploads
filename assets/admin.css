@@ -1,7 +1,9 @@
-.gallery-uploads { max-width: 760px; }
-.gallery-uploads form { display: grid; gap: .65rem; padding: 1.25rem; background: #fff; border: 1px solid #c3c4c7; }
+.gallery-uploads { max-width: 1180px; min-height: 560px; padding: 2rem; background: #eef7ef url('koala-background.png') right -90px top 48px / 980px auto no-repeat; }
+.gallery-uploads, .gallery-uploads button, .gallery-uploads input { cursor: url('koala-cursor.png') 48 48, auto; }
+.gallery-uploads form { display: grid; gap: .65rem; max-width: 420px; padding: 1.25rem; background: rgba(255, 255, 255, .9); border: 1px solid #c3c4c7; }
 .gallery-uploads label { font-weight: 600; }
-.gallery-uploads input[type="text"] { width: min(100%, 32rem); }
+.gallery-uploads input[type="text"] { width: 100%; }
+.gallery-upload-koala { justify-self: center; max-width: min(100%, 280px); height: auto; margin-top: .25rem; }
 .gallery-actions { display: flex; gap: .5rem; margin-top: .5rem; }
 .gallery-uploads progress { width: 100%; height: 1.2rem; margin-top: 1rem; }
 .gallery-uploads section, .gallery-uploads .notice { margin-top: 1rem; padding: 1rem; }
